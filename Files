@@ -35,6 +35,7 @@
 │       ├── git
 │       │   ├── gitconfig-codium
 │       │   ├── gitconfig-codium-insiders
+│       │   ├── gitconfig-zed
 │       │   └── gitignore
 │       ├── jj
 │       │   ├── config-codium-insiders.toml
@@ -53,4 +54,4 @@
 │           └── PKGBUILD
 └── README.md
 
-28 directories, 26 files
+28 directories, 27 files
