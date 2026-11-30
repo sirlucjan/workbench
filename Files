@@ -39,7 +39,8 @@
 │       │   └── gitignore
 │       ├── jj
 │       │   ├── config-codium-insiders.toml
-│       │   └── config-codium.toml
+│       │   ├── config-codium.toml
+│       │   └── config-zed.toml
 │       └── scxtop
 │           └── scxtop.toml
 ├── Files
@@ -54,4 +55,4 @@
 │           └── PKGBUILD
 └── README.md
 
-28 directories, 27 files
+28 directories, 28 files
