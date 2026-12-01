@@ -12,7 +12,7 @@ behavior = "own"
 # [revsets] git-sign-on-push = "~signed() & mine()"   (git.sign-on-push is deprecated in 0.47.1)
 
 [ui]
-editor = ["zeditor", "--wait"]
+editor = ["zeditor", "--add", "--wait"]
 pager = "delta"
 diff-formatter = ":git"
 diff-editor = ":builtin"   # Zed cannot edit diffs (no edit-args)
@@ -39,8 +39,9 @@ auto-track-bookmarks = "*"
 program = "zeditor"
 diff-args = ["--wait", "--diff", "$left", "$right"]
 diff-invocation-mode = "file-by-file"   # zed --diff takes file pairs, not directories
-merge-args = ["--wait", "$output"]
+merge-args = ["--add", "--wait", "$output"]
 merge-tool-edits-conflict-markers = true   # no 3-way view in Zed; resolve markers in $output
+conflict-marker-style = "git"   # diff3-style markers (as git zdiff3), which Zed's conflict UI recognizes
 
 # ==========================================================
 #                     ALIASES
