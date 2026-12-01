@@ -132,14 +132,16 @@
 	rebase = true
 
 [merge]
-	conflictstyle = diff3
+	conflictstyle = zdiff3
 	tool = zed
 
 [mergetool]
 	prompt = false
+	keepBackup = false
 
 [mergetool "zed"]
 	cmd = "zeditor --wait \"$MERGED\""
+	trustExitCode = false
 
 [color]
 	ui = auto
