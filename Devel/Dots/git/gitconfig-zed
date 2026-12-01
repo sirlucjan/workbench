@@ -5,7 +5,7 @@
 	signingkey = BDB26C5A
 
 [core]
-	editor = zeditor --wait
+	editor = zeditor --add --wait
 	whitespace = fix,-indent-with-non-tab,trailing-space,cr-at-eol
 	excludesfile = ~/.gitignore
 	pager = delta
@@ -140,7 +140,7 @@
 	keepBackup = false
 
 [mergetool "zed"]
-	cmd = "zeditor --wait \"$MERGED\""
+	cmd = "zeditor --add --wait \"$MERGED\""
 	trustExitCode = false
 
 [color]
@@ -192,7 +192,7 @@
 	protected = *production
 
 [sequence]
-	editor = zeditor --wait
+	editor = zeditor --add --wait
 
 [filter "lfs"]
 	clean = git-lfs clean -- %f
