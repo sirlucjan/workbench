@@ -3,8 +3,8 @@
 %define libbpf_min_ver 1.4
 %define llvm_min_ver 21
 %global _default_patch_fuzz 2
-%global commitdate 20261201
-%global commit ff3722991b68717446b8addf3d122706eb0e006c
+%global commitdate 20261202
+%global commit cd11c9e892a98c43a9f306870db85221e93b820d
 %global revision 1
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 # Available profiles: “release”, “release-tiny”, “release-fast“
