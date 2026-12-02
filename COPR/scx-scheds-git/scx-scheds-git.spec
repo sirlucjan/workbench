@@ -1,13 +1,13 @@
 %global _default_patch_fuzz 2
 %global commitdate 20261202
-%global commit a6bb16e70231b58364e17dd73511cb8d929262ad
-%global revision 7
+%global commit 9638c94789e630f92898830a924fae393d3334b4
+%global revision 8
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define _disable_source_fetch 0
-# Available profiles: “release”, “release-tiny”, “release-fast“
+# Available profiles: “release”, “release-tiny”, “release-fast“, "release-dist"
 # See: https://github.com/sched-ext/scx/blob/main/Cargo.toml
-%global mode release
+%global mode release-dist
 
 Name:           scx-scheds-git
 Version:        1.1.5.%{commitdate}.%{revision}.git.%{shortcommit}
