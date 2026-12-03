@@ -3,14 +3,14 @@
 %define libbpf_min_ver 1.4
 %define llvm_min_ver 21
 # Packaged as upstream 1.1.5; the sources are the Seafoam Labs tag below.
-%global tagver 1.1.5-devario8
-# Available profiles: “release”, “release-tiny”, “release-fast“
+%global tagver 1.1.5-devario9
+# Available profiles: “release”, “release-tiny”, “release-fast“, "release-dist"
 # See: https://github.com/sched-ext/scx/blob/main/Cargo.toml
-%global mode release
+%global mode release-dist
 
 Name:           scx
 Version:        1.1.5
-Release:        4
+Release:        5
 Summary:        Sched_ext CPU schedulers
 License:        GPL-2.0-only
 URL:            https://github.com/sched-ext/scx
