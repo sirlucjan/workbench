@@ -7,7 +7,7 @@
 
 Name:           scx-scheds
 Version:        1.1.5
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Sched_ext Schedulers and Tools
 
 License:        GPL-2.0-only
@@ -31,9 +31,6 @@ BuildRequires:  systemd
 BuildRequires:  bpftool
 # Not in Fedora; built in this COPR project (needed for Rust BPF schedulers)
 BuildRequires:  bpf-linker
-# For scx_forge_agent (reqwest with native-tls); drop with the first tag
-# that no longer has scx_forge.
-BuildRequires: openssl-devel
 Requires:  elfutils-libelf
 Requires:  zlib
 Recommends: polkit
