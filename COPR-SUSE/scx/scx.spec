@@ -10,7 +10,7 @@
 
 Name:           scx
 Version:        1.1.5
-Release:        5
+Release:        6
 Summary:        Sched_ext CPU schedulers
 License:        GPL-2.0-only
 URL:            https://github.com/sched-ext/scx
@@ -30,10 +30,6 @@ BuildRequires:  rust-src
 BuildRequires:  zstd
 BuildRequires:  pkgconfig(libbpf) >= %{libbpf_min_ver}
 BuildRequires:  pkgconfig(systemd)
-# For scx_forge_agent (reqwest with native-tls); drop with the first tag
-# that no longer has scx_forge.
-BuildRequires: pkgconfig(openssl)
-BuildRequires: openssl-devel
 Recommends: polkit
 # Exactly one scx variant can be installed.
 Conflicts: scx-git
