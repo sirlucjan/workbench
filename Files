@@ -15,8 +15,10 @@
 │   │   └── scx-scheds.spec
 │   ├── scx-scheds-dev-git
 │   │   └── scx-scheds-dev-git.spec
-│   └── scx-scheds-git
-│       └── scx-scheds-git.spec
+│   ├── scx-scheds-git
+│   │   └── scx-scheds-git.spec
+│   └── scx-truther-git
+│       └── scx-truther-git.spec
 ├── COPR-SUSE
 │   ├── bpf-linker
 │   │   └── bpf-linker.spec
@@ -55,4 +57,4 @@
 │           └── PKGBUILD
 └── README.md
 
-28 directories, 28 files
+29 directories, 29 files
