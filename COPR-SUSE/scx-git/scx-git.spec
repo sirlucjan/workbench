@@ -1,11 +1,13 @@
 %define _disable_source_fetch 0
 %define _lto_cflags %{nil}
 %define libbpf_min_ver 1.4
-%define llvm_min_ver 21
+# clang: >= 18, and >= 22 for the cid-form schedulers, which this build
+# includes. scx_cargo refuses to build them with an older one.
+%define llvm_min_ver 22
 %global _default_patch_fuzz 2
 %global commitdate 20261207
 %global commit 7ec09876386758abcf7173986ca513a743a8fb19
-%global revision 2
+%global revision 3
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 # Available profiles: “release”, “release-tiny”, “release-fast“, "release-dist"
 # See: https://github.com/sched-ext/scx/blob/main/Cargo.toml
@@ -33,8 +35,10 @@ BuildRequires:  rust-src
 BuildRequires:  zstd
 BuildRequires:  pkgconfig(libbpf) >= %{libbpf_min_ver}
 BuildRequires:  pkgconfig(systemd)
+BuildRequires:  systemd-rpm-macros
 BuildRequires: pkg-config
 Recommends: polkit
+%{?systemd_ordering}
 # Exactly one scx variant can be installed.
 Conflicts: scx
 Conflicts: scx-dev-git
@@ -66,6 +70,20 @@ cargo build \
      --exclude scx_arena_selftests \
      --exclude scx_arena_libarena_selftests
 
+# Without the Rust BPF toolchain (rust-src, bpf-linker, llvm-objcopy,
+# llvm-nm) scx_rustsched_build only warns and leaves the BPF objects empty:
+# the build succeeds and the Rust BPF schedulers cannot start. Fail here.
+if ! find target/%{mode}/build -name 'scheduler-*.bpf.o' | grep -q .; then
+    echo "no Rust BPF scheduler objects were built" >&2
+    exit 1
+fi
+empty=$(find target/%{mode}/build -name '*.bpf.o' -type f -empty)
+if [ -n "$empty" ]; then
+    echo "empty BPF objects, is the Rust BPF toolchain complete?" >&2
+    echo "$empty" >&2
+    exit 1
+fi
+
 %install
 
 # Install all built executables (skip .so and .d files)
@@ -82,7 +100,28 @@ find target/%{mode} \
     --unitdir %{_unitdir} \
     --polkitdir %{_datadir}/polkit-1/actions
 
+%check
+# Every program has to start far enough to print its version. --help is no
+# use here: several schedulers print it and exit non-zero.
+for program in %{buildroot}%{_bindir}/*; do
+    "$program" --version >/dev/null
+done
+
+%pre
+%service_add_pre scx.service
+
+%post
+%service_add_post scx.service
+
+%preun
+%service_del_preun scx.service
+
+%postun
+%service_del_postun scx.service
+
 %files
+%license LICENSE
+%doc README.md
 
 # Binaries
 %{_bindir}/*
