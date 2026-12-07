@@ -1,7 +1,7 @@
 %global _default_patch_fuzz 2
 %global commitdate 20261207
 %global commit 7ec09876386758abcf7173986ca513a743a8fb19
-%global revision 2
+%global revision 3
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define _disable_source_fetch 0
@@ -25,19 +25,23 @@ BuildRequires:  python
 BuildRequires:  cargo >= 1.91
 BuildRequires:  rust >= 1.91
 BuildRequires:  rust-src
-BuildRequires:  clang >= 21
-BuildRequires:  llvm >= 21
-BuildRequires:  lld >= 21
+# clang: >= 18, and >= 22 for the cid-form schedulers, which this build
+# includes. scx_cargo refuses to build them with an older one.
+BuildRequires:  clang >= 22
+BuildRequires:  llvm >= 22
+BuildRequires:  lld >= 22
 BuildRequires:  elfutils-libelf
 BuildRequires:  elfutils-libelf-devel
 BuildRequires:  zlib
 BuildRequires:  systemd
+BuildRequires:  systemd-rpm-macros
 BuildRequires:  bpftool
 # Not in Fedora; built in this COPR project (needed for Rust BPF schedulers)
 BuildRequires:  bpf-linker
 Requires:  elfutils-libelf
 Requires:  zlib
 Recommends: polkit
+%{?systemd_ordering}
 # Exactly one scx-scheds variant can be installed.
 Conflicts: scx-scheds
 Conflicts: scx-scheds-dev-git
@@ -81,6 +85,20 @@ cargo build \
      --exclude scx_arena_selftests \
      --exclude scx_arena_libarena_selftests
 
+# Without the Rust BPF toolchain (rust-src, bpf-linker, llvm-objcopy,
+# llvm-nm) scx_rustsched_build only warns and leaves the BPF objects empty:
+# the build succeeds and the Rust BPF schedulers cannot start. Fail here.
+if ! find target/%{mode}/build -name 'scheduler-*.bpf.o' | grep -q .; then
+    echo "no Rust BPF scheduler objects were built" >&2
+    exit 1
+fi
+empty=$(find target/%{mode}/build -name '*.bpf.o' -type f -empty)
+if [ -n "$empty" ]; then
+    echo "empty BPF objects, is the Rust BPF toolchain complete?" >&2
+    echo "$empty" >&2
+    exit 1
+fi
+
 %install
 
 # Install all built executables (skip .so and .d files)
@@ -97,7 +115,25 @@ find target/%{mode} \
     --unitdir %{_unitdir} \
     --polkitdir %{_datadir}/polkit-1/actions
 
+%check
+# Every program has to start far enough to print its version. --help is no
+# use here: several schedulers print it and exit non-zero.
+for program in %{buildroot}%{_bindir}/*; do
+    "$program" --version >/dev/null
+done
+
+%post
+%systemd_post scx.service
+
+%preun
+%systemd_preun scx.service
+
+%postun
+%systemd_postun_with_restart scx.service
+
 %files
+%license LICENSE
+%doc README.md
 
 # Binaries
 %{_bindir}/*
