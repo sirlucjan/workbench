@@ -1,7 +1,9 @@
 %define _disable_source_fetch 0
 %define _lto_cflags %{nil}
 %define libbpf_min_ver 1.4
-%define llvm_min_ver 21
+# clang: >= 18, and >= 22 for the cid-form schedulers, which this build
+# includes. scx_cargo refuses to build them with an older one.
+%define llvm_min_ver 22
 # Packaged as upstream 1.1.5; the sources are the Seafoam Labs tag below.
 %global tagver 1.1.5-devario9
 # Available profiles: “release”, “release-tiny”, “release-fast“, "release-dist"
@@ -10,7 +12,7 @@
 
 Name:           scx
 Version:        1.1.5
-Release:        6
+Release:        7
 Summary:        Sched_ext CPU schedulers
 License:        GPL-2.0-only
 URL:            https://github.com/sched-ext/scx
@@ -30,7 +32,9 @@ BuildRequires:  rust-src
 BuildRequires:  zstd
 BuildRequires:  pkgconfig(libbpf) >= %{libbpf_min_ver}
 BuildRequires:  pkgconfig(systemd)
+BuildRequires:  systemd-rpm-macros
 Recommends: polkit
+%{?systemd_ordering}
 # Exactly one scx variant can be installed.
 Conflicts: scx-git
 Conflicts: scx-dev-git
@@ -66,6 +70,20 @@ cargo build \
      --exclude scx_arena_selftests \
      --exclude scx_arena_libarena_selftests
 
+# Without the Rust BPF toolchain (rust-src, bpf-linker, llvm-objcopy,
+# llvm-nm) scx_rustsched_build only warns and leaves the BPF objects empty:
+# the build succeeds and the Rust BPF schedulers cannot start. Fail here.
+if ! find target/%{mode}/build -name 'scheduler-*.bpf.o' | grep -q .; then
+    echo "no Rust BPF scheduler objects were built" >&2
+    exit 1
+fi
+empty=$(find target/%{mode}/build -name '*.bpf.o' -type f -empty)
+if [ -n "$empty" ]; then
+    echo "empty BPF objects, is the Rust BPF toolchain complete?" >&2
+    echo "$empty" >&2
+    exit 1
+fi
+
 %install
 
 # Install all built executables (skip .so and .d files)
@@ -82,7 +100,28 @@ find target/%{mode} \
     --unitdir %{_unitdir} \
     --polkitdir %{_datadir}/polkit-1/actions
 
+%check
+# Every program has to start far enough to print its version. --help is no
+# use here: several schedulers print it and exit non-zero.
+for program in %{buildroot}%{_bindir}/*; do
+    "$program" --version >/dev/null
+done
+
+%pre
+%service_add_pre scx.service
+
+%post
+%service_add_post scx.service
+
+%preun
+%service_del_preun scx.service
+
+%postun
+%service_del_postun scx.service
+
 %files
+%license LICENSE
+%doc README.md
 
 # Binaries
 %{_bindir}/*
