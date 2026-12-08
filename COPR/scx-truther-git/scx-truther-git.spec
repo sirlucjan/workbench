@@ -1,7 +1,7 @@
 %global _default_patch_fuzz 2
 %global commitdate 20261208
 %global commit 8ebc0beca15548becac9d7b8a66f7678caf029c6
-%global revision 1
+%global revision 2
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define _disable_source_fetch 0
@@ -26,9 +26,9 @@ BuildRequires:  cargo >= 1.91
 BuildRequires:  rust >= 1.91
 BuildRequires:  rust-src
 # bindgen, for the scx crates the loader is built on.
-BuildRequires:  clang >= 21
+BuildRequires:  clang >= 22
 # llvm-objcopy and llvm-nm, for the BPF objects.
-BuildRequires:  llvm >= 21
+BuildRequires:  llvm >= 22
 BuildRequires:  elfutils-libelf
 BuildRequires:  elfutils-libelf-devel
 BuildRequires:  zlib
