@@ -1,10 +1,10 @@
 %define _disable_source_fetch 0
 %define _lto_cflags %{nil}
-%define llvm_min_ver 21
+%define llvm_min_ver 22
 %global _default_patch_fuzz 2
 %global commitdate 20261208
 %global commit 8ebc0beca15548becac9d7b8a66f7678caf029c6
-%global revision 1
+%global revision 2
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 # Available profiles: "release", "release-tiny", "release-fast", "release-dist"
 # See: https://github.com/sirlucjan/scx_truther/blob/master/Cargo.toml
