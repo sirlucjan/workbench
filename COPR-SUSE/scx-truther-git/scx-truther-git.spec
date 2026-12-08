@@ -3,8 +3,8 @@
 %define llvm_min_ver 22
 %global _default_patch_fuzz 2
 %global commitdate 20261208
-%global commit 8ebc0beca15548becac9d7b8a66f7678caf029c6
-%global revision 2
+%global commit ec50f7b24aba60c7a2a05774f83b85b713f2cfdf
+%global revision 3
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 # Available profiles: "release", "release-tiny", "release-fast", "release-dist"
 # See: https://github.com/sirlucjan/scx_truther/blob/master/Cargo.toml
