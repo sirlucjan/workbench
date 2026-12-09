@@ -1,13 +1,13 @@
 %define _disable_source_fetch 0
 # Packaged as upstream 1.1.5; the sources are the Seafoam Labs tag below.
-%global tagver 1.1.5-devario9
+%global tagver 1.1.5-devario10
 # Available profiles: “release”, “release-tiny”, “release-fast“, "release-dist"
 # See: https://github.com/sched-ext/scx/blob/main/Cargo.toml
 %global mode release-dist
 
 Name:           scx-scheds
 Version:        1.1.5
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Sched_ext Schedulers and Tools
 
 License:        GPL-2.0-only
