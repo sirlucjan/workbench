@@ -5,14 +5,14 @@
 # includes. scx_cargo refuses to build them with an older one.
 %define llvm_min_ver 22
 # Packaged as upstream 1.1.5; the sources are the Seafoam Labs tag below.
-%global tagver 1.1.5-devario9
+%global tagver 1.1.5-devario10
 # Available profiles: “release”, “release-tiny”, “release-fast“, "release-dist"
 # See: https://github.com/sched-ext/scx/blob/main/Cargo.toml
 %global mode release-dist
 
 Name:           scx
 Version:        1.1.5
-Release:        7
+Release:        8
 Summary:        Sched_ext CPU schedulers
 License:        GPL-2.0-only
 URL:            https://github.com/sched-ext/scx
