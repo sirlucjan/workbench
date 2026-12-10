@@ -5,8 +5,8 @@
 # includes. scx_cargo refuses to build them with an older one.
 %define llvm_min_ver 22
 %global _default_patch_fuzz 2
-%global commitdate 20261209
-%global commit 28479fb7bcc21fc993f1efd79dc984e2ee218f33
+%global commitdate 20261210
+%global commit 752d510a27ce7e9339c5f3bcbf0b6635ece62055
 %global revision 1
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 # Available profiles: “release”, “release-tiny”, “release-fast“, "release-dist"
