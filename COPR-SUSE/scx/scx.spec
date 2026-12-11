@@ -7,12 +7,12 @@
 # Packaged as upstream 1.1.5; the sources are the Seafoam Labs tag below.
 %global tagver 1.1.5-devario10
 # Available profiles: “release”, “release-tiny”, “release-fast“, "release-dist"
-# See: https://github.com/sched-ext/scx/blob/main/Cargo.toml
+# See: https://github.com/Seafoam-Labs/scx/blob/main/Cargo.toml
 %global mode release-dist
 
 Name:           scx
 Version:        1.1.5
-Release:        8
+Release:        9
 Summary:        Sched_ext CPU schedulers
 License:        GPL-2.0-only
 URL:            https://github.com/sched-ext/scx
