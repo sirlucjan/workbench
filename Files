@@ -8,6 +8,8 @@
 │   │   └── cargo-lbin-git.spec
 │   ├── helicoprion
 │   │   └── helicoprion.spec
+│   ├── helicoprion-git
+│   │   └── helicoprion-git.spec
 │   ├── kernel-devario
 │   │   ├── lts
 │   │   │   └── kernel-devario-lts.spec
@@ -66,4 +68,4 @@
 │           └── PKGBUILD
 └── README.md
 
-33 directories, 34 files
+34 directories, 35 files
