@@ -1,7 +1,7 @@
 %global _default_patch_fuzz 2
-%global commitdate 20261211
-%global commit f25707f41da65c5262e57584a8858064a8539888
-%global revision 3
+%global commitdate 20261214
+%global commit 38aa7d034bfc3429b4dc3baf168224cfe172879e
+%global revision 1
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define _disable_source_fetch 0
