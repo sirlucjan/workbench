@@ -26,6 +26,8 @@
 │   │   └── bpf-linker.spec
 │   ├── cargo-lbin
 │   │   └── cargo-lbin.spec
+│   ├── cargo-lbin-git
+│   │   └── cargo-lbin-git.spec
 │   ├── helicoprion
 │   │   └── helicoprion.spec
 │   ├── scx
@@ -64,4 +66,4 @@
 │           └── PKGBUILD
 └── README.md
 
-32 directories, 33 files
+33 directories, 34 files
