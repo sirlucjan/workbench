@@ -32,6 +32,8 @@
 │   │   └── cargo-lbin-git.spec
 │   ├── helicoprion
 │   │   └── helicoprion.spec
+│   ├── helicoprion-git
+│   │   └── helicoprion-git.spec
 │   ├── scx
 │   │   └── scx.spec
 │   ├── scx-dev-git
@@ -68,4 +70,4 @@
 │           └── PKGBUILD
 └── README.md
 
-34 directories, 35 files
+35 directories, 36 files

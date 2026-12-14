@@ -1,0 +1,50 @@
+%define _disable_source_fetch 0
+%global _default_patch_fuzz 2
+%global commitdate 20261211
+%global commit 9b5300c73c0c8070b7dbf9d613ec959531ab92ea
+%global revision 1
+%global shortcommit %(c=%{commit}; echo ${c:0:7})
+
+Name:           helicoprion-git
+Version:        0.8.2.%{commitdate}.%{revision}.git.%{shortcommit}
+Release:        1
+Summary:        Scheduler-focused CPU benchmark for EEVDF and sched-ext
+License:        MIT OR Apache-2.0
+URL:            https://github.com/Seafoam-Labs/helicoprion
+Source0:        %{URL}/archive/%{commit}/helicoprion-%{commit}.tar.gz
+
+# The workspace's rust-version (MSRV).
+BuildRequires:  rust+cargo >= 1.91
+# The text on the result card (compare --png, card.png of matrix) is
+# written in a font of the machine. Without one the card is refused with
+# a message and everything else works.
+Recommends: dejavu-fonts
+# Exactly one helicoprion variant can be installed.
+Conflicts: helicoprion
+Provides: helicoprion = %{version}-%{release}
+
+%description
+Scheduler-focused CPU benchmark: detects whether EEVDF or a sched-ext
+scheduler is running, runs wake-up latency workloads and charts the
+difference between schedulers in a self-contained HTML report.
+
+%prep
+%autosetup -p1 -n helicoprion-%{commit}
+
+%build
+export CARGO_HOME=%{_builddir}/.cargo
+cargo fetch --locked
+cargo build --release --frozen -p helicoprion
+
+%install
+install -Dm755 target/release/helicoprion %{buildroot}%{_bindir}/helicoprion
+
+%check
+# The program has to start far enough to print its version.
+%{buildroot}%{_bindir}/helicoprion --version >/dev/null
+
+%files
+%license LICENSE-MIT LICENSE-APACHE
+# README.md and METHODOLOGY.md.
+%doc *.md
+%{_bindir}/helicoprion
