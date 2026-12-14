@@ -297,22 +297,34 @@ makepkg -srci
 
 ## Cargo build profiles (Fedora & openSUSE)
 
-Both the Fedora and openSUSE builds support selecting one of three Cargo build profiles, defined upstream in:
+Both the Fedora and openSUSE builds support selecting one of four Cargo build profiles, defined upstream in:
 
 - **scx-scheds:** [upstream Cargo.toml](https://github.com/sched-ext/scx/blob/main/Cargo.toml)
 
 Available profiles:
 
-- **release** – default optimized profile  
+- **release** – standard optimized build with ThinLTO
 - **release-tiny** – minimized binary size, no LTO, stripped symbols
 - **release-fast** – faster builds, no LTO, more codegen units
+- **release-dist** – optimized for distribution packaging, with FatLTO,
+  preserved debug information and panic unwinding
 
-Select one of the appropriate options here
+Select the desired profile in the RPM spec file:
 
-```bash
+```spec
 %global mode release
 ```
-The default option is `release`
+
+The default option is `release`. For distribution-oriented builds, select:
+
+```spec
+%global mode release-dist
+```
+
+The `release-dist` profile is intended for distribution packages that need
+optimized binaries while retaining debug information for the distribution's
+debug symbol extraction and packaging tools. FatLTO and a single codegen unit
+favor runtime optimization over build speed.
 
 ---
 
@@ -335,37 +347,76 @@ inherits = "release"
 lto = false
 codegen-units = 32
 panic = "abort"
+
+[profile.release-dist]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+debug = "line-tables-only"
+strip = "none"
+panic = "unwind"
 ```
 
 ---
 
 ### Explanation of each option
 
-- **lto = "thin"**  
-  Enables LLVM ThinLTO — lightweight LTO with good performance‑to‑size ratio.
+- **lto = "thin"**
+  Enables LLVM ThinLTO, balancing optimization and build cost.
 
-- **lto = false**  
-  Disables LTO for the fastest possible builds.
+- **lto = "fat"**
+  Enables full cross-crate LTO, allowing more extensive optimization at the
+  cost of longer builds and potentially higher build-time memory usage.
 
-- **strip = true**  
+- **lto = false**
+  Disables cross-crate LTO to reduce build time.
+
+- **opt-level = "z"**
+  Optimizes for binary size, disabling loop vectorization.
+
+- **strip = true**
   Strips symbols to reduce binary size.
+
+- **strip = "none"**
+  Prevents Cargo from stripping symbols or debug information, including
+  debug information supplied through `RUSTFLAGS`, before the distribution's
+  packaging tools process the binaries.
+
+- **codegen-units = 1**
+  Favors optimization within each crate over parallel code generation.
 
 - **codegen-units = 32**
   Allows more parallel code generation, usually trading optimization for build speed.
 
-- **inherits = "release"**  
-  Inherits all settings from the main release profile.
+- **debug = "line-tables-only"**
+  Retains source filename and line number information for backtraces and
+  profiling without generating full debug information.
+
+- **panic = "abort"**
+  Terminates the process on a Rust panic without unwinding the stack.
+
+- **panic = "unwind"**
+  Enables stack unwinding, allowing destructors (`Drop`) to run during
+  unwinding. This preserves the standard release profile's panic behavior.
+
+- **inherits = "release"**
+  Inherits settings from the main release profile unless explicitly overridden.
 
 ---
 
 ### Summary
 
-The table reflects the definitions shown above; none of these profiles sets
-`incremental = true` (release profiles default to non-incremental builds).
+The table reflects the definitions shown above and Cargo's default release
+settings, before any distribution-specific compiler flags or RPM post-processing.
+None of these profiles enables incremental compilation.
 
-| Profile          | LTO        | Stripping | Incremental | Use case |
-|------------------|-----------|-----------|-------------|----------|
-| **release**       | thin      | no        | no          | Standard optimized build |
-| **release-tiny**  | disabled  | yes       | no          | Smallest binary size |
-| **release-fast**  | disabled  | no        | no          | Faster builds |
+| Profile          | LTO       | Codegen units | Debug info       | Cargo stripping | Panic strategy | Use case |
+|------------------|-----------|---------------|------------------|-----------------|----------------|----------|
+| **release**      | thin      | 16 (default)  | none (default)   | default         | unwind         | Standard optimized build |
+| **release-tiny** | disabled  | 1             | none (default)   | symbols         | abort          | Minimized binary size |
+| **release-fast** | disabled  | 32            | none (default)   | default         | abort          | Faster builds |
+| **release-dist** | fat       | 1             | line tables only | none            | unwind         | Distribution packages |
 
+With `release-dist`, stripping and debug symbol extraction are left to the
+distribution's packaging tools. The resulting package size and performance
+depend on the target architecture, workload and packaging configuration.
