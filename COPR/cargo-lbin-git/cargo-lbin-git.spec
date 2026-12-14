@@ -8,7 +8,7 @@
 
 Name:           cargo-lbin-git
 Version:        0.20.0.%{commitdate}.%{revision}.git.%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Cargo-powered application manager for crates.io command-line binaries
 
 License:        MIT OR Apache-2.0
