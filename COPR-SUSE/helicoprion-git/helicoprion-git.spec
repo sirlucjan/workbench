@@ -7,7 +7,7 @@
 
 Name:           helicoprion-git
 Version:        0.8.2.%{commitdate}.%{revision}.git.%{shortcommit}
-Release:        1
+Release:        2
 Summary:        Scheduler-focused CPU benchmark for EEVDF and sched-ext
 License:        MIT OR Apache-2.0
 URL:            https://github.com/Seafoam-Labs/helicoprion
