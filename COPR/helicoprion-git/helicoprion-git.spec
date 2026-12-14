@@ -8,7 +8,7 @@
 
 Name:           helicoprion-git
 Version:        0.8.2.%{commitdate}.%{revision}.git.%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Scheduler-focused CPU benchmark for EEVDF and sched-ext
 
 License:        MIT OR Apache-2.0
