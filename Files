@@ -53,9 +53,6 @@
 │       │   ├── config-codium-insiders.toml
 │       │   ├── config-codium.toml
 │       │   └── config-zed.toml
-│       ├── rust-version
-│       │   ├── bump-msrv.sh
-│       │   └── README.md
 │       └── scxtop
 │           └── scxtop.toml
 ├── Files
@@ -70,4 +67,4 @@
 │           └── PKGBUILD
 └── README.md
 
-35 directories, 36 files
+34 directories, 34 files
