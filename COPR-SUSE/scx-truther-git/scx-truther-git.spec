@@ -2,8 +2,8 @@
 %define _lto_cflags %{nil}
 %define llvm_min_ver 22
 %global _default_patch_fuzz 2
-%global commitdate 20261214
-%global commit c5a5d496c65a95dafc6b99b43f4f86ddb130d0b0
+%global commitdate 20261216
+%global commit a77a3c45b4046783916b06f63d60d6c2d1ef0c0f
 %global revision 1
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 # Available profiles: "release", "release-tiny", "release-fast", "release-dist"
