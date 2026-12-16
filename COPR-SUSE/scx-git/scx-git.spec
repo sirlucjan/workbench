@@ -5,9 +5,9 @@
 # includes. scx_cargo refuses to build them with an older one.
 %define llvm_min_ver 22
 %global _default_patch_fuzz 2
-%global commitdate 20261215
-%global commit 6b887ce940a61bd9fbf19a01c77640a741a19025
-%global revision 2
+%global commitdate 20261216
+%global commit 706698153c867da4819c82b38b0f8a5be3c952b4
+%global revision 1
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 # Available profiles: “release”, “release-tiny”, “release-fast“, "release-dist"
 # See: https://github.com/sched-ext/scx/blob/main/Cargo.toml
