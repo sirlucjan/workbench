@@ -6,8 +6,8 @@
 %define llvm_min_ver 22
 %global _default_patch_fuzz 2
 %global commitdate 20261217
-%global commit 1cbebadf1863cb8b07d2df2c79919eab9bbca0f8
-%global revision 1
+%global commit ce72c89b88891a3f29fe0e3bf41ceeadf1ba37ea
+%global revision 2
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 # Available profiles: “release”, “release-tiny”, “release-fast“, "release-dist"
 # See: https://github.com/sched-ext/scx/blob/main/Cargo.toml
